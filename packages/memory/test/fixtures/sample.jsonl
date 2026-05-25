@@ -1,0 +1,9 @@
+{"type":"system","subtype":"init","session_id":"sess-cursormax-001","model":"composer-2.5","leaf_id":"leaf-decompose","cwd":"/tmp/wt-decompose"}
+{"type":"user","session_id":"sess-cursormax-001","leaf_id":"leaf-decompose","model":"composer-2.5","content":"Decompose this goal into multispec leaves and emit a DAG."}
+{"type":"thinking","session_id":"sess-cursormax-001","leaf_id":"leaf-decompose","model":"composer-2.5","content":"Planning approach for the decomposition step."}
+{"type":"assistant","session_id":"sess-cursormax-001","leaf_id":"leaf-decompose","model":"composer-2.5","content":"I will implement the spec carefully, splitting it into seven leaves: M1 through M7."}
+{"type":"tool_use","session_id":"sess-cursormax-001","leaf_id":"leaf-decompose","model":"composer-2.5","name":"write_file","input":{"path":"specs/m1.md"}}
+{"type":"result","session_id":"sess-cursormax-001","leaf_id":"leaf-decompose","model":"composer-2.5","content":"done"}
+{"type":"system","subtype":"init","session_id":"sess-cursormax-002","model":"claude-opus-4.7","leaf_id":"leaf-verify","cwd":"/tmp/wt-verify"}
+{"type":"assistant","session_id":"sess-cursormax-002","leaf_id":"leaf-verify","model":"claude-opus-4.7","content":"Re-reading the repo blind to re-check every completion condition independently."}
+{"type":"result","session_id":"sess-cursormax-002","leaf_id":"leaf-verify","model":"claude-opus-4.7","content":"ok"}

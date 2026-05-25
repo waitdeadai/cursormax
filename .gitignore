@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.turbo/
+.claudemax/
+.no-amnesia/
+*.tsbuildinfo
+SPEC.md

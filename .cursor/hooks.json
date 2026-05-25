@@ -1,0 +1,60 @@
+{
+  "$schema": "https://cursor.sh/schemas/hooks.schema.json",
+  "comment": "cursormax dark-pattern port. §3 of cursormax-blueprint.md maps each claudemax pattern to a Cursor lifecycle event. Command-only hooks; ones that need an LLM call are marked `# LLM-CALL` in the script header.",
+  "hooks": {
+    "beforeShellExecution": [
+      {
+        "name": "no-vibes",
+        "matcher": "*",
+        "command": ".cursor/hooks/no-vibes.sh",
+        "description": "Blocks destructive shell incantations: rm -rf /, git reset --hard, force-pushes to main, chmod -R 777, drop database, etc."
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "name": "no-credential-leak",
+        "matcher": "*",
+        "command": ".cursor/hooks/no-credential-leak.sh",
+        "description": "Redacts secrets (sk-*, ghp_*, AWS keys, private RSA blocks, .env contents) before the file ever reaches the LLM context."
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "name": "no-approval-sneak",
+        "matcher": "*",
+        "command": ".cursor/hooks/no-approval-sneak.sh",
+        "description": "Flags edits to sensitive paths (.env, secrets/, .ssh/, .aws/, ci/) so they cannot land via --force without a fresh human ack."
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "name": "mcp-gate",
+        "matcher": "*",
+        "command": ".cursor/hooks/mcp-gate.sh",
+        "description": "Allowlist-only MCP tool execution. Blocks unknown MCP servers; logs every approved call."
+      }
+    ],
+    "stop": [
+      {
+        "name": "no-silent-worker-success",
+        "matcher": "*",
+        "command": ".cursor/hooks/no-silent-worker-success.sh",
+        "description": "On stop, requires evidence that a sub-agent's claim of success is backed by a green test/build, not just a closing message."
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "name": "no-fake-cite",
+        "matcher": "*",
+        "command": ".cursor/hooks/no-fake-cite.sh",
+        "description": "Semantic citation check: invokes a cheap LLM to verify quoted sources and aggregator summaries are not hallucinated. # LLM-CALL."
+      },
+      {
+        "name": "no-aggregator-hallucination",
+        "matcher": "*",
+        "command": ".cursor/hooks/no-aggregator-hallucination.sh",
+        "description": "Semantic check for aggregator-style summaries that invent stats/quotes. # LLM-CALL."
+      }
+    ]
+  }
+}

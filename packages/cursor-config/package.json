@@ -1,0 +1,14 @@
+{
+  "name": "@cursormax/cursor-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "echo no build",
+    "typecheck": "echo no typecheck",
+    "test": "node --test 'test/**/*.test.mjs'"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,8 @@
+{"type":"system","subtype":"init","model":"composer-2.5","cwd":"/repo/example","session_id":"sess-abc-123"}
+{"type":"user","text":"Implement the SPEC"}
+{"type":"thinking","text":"Considering the approach"}
+{"type":"assistant","text":"I'll start by reading the existing code."}
+{"type":"tool_use","name":"bash","input":{"command":"ls -la"},"id":"tu_1"}
+{"type":"assistant","text":"Now I will write the implementation."}
+{"type":"tool_use","name":"edit_file","input":{"path":"src/index.ts"},"id":"tu_2"}
+{"type":"result","subtype":"success","duration_ms":1234,"is_error":false,"text":"done"}

@@ -1,0 +1,42 @@
+---
+description: cursormax always-on conventions — TypeScript strict, ESM, NodeNext, no default exports in packages, error-context on runner/pipeline throws, process-per-leaf fan-out.
+alwaysApply: true
+---
+
+# cursormax — always-on rules
+
+These rules apply to every file in the repo. See `AGENTS.md` for the
+long-form context.
+
+## Language
+- TypeScript strict (`tsc --strict`). `noUncheckedIndexedAccess: true`.
+- ESM only (`"type": "module"`). NodeNext module + moduleResolution.
+- Runtime imports use `.js` suffix (TS emits NodeNext).
+
+## Exports
+- **No default exports under `packages/`** except the cli binary entry
+  `packages/cli/src/bin/cmx.ts`. Use named exports.
+- Tooling config files (`vitest.config.ts`) that need a default for
+  the runtime use `const config = defineConfig(...); export { config as default };`.
+
+## Error context
+- Errors thrown from `@cursormax/agent-runner` or `@cursormax/pipeline`
+  must include `model=<id>` and `leaf=<id>` substrings so failures
+  can be traced to a specific process and DAG leaf.
+
+## Execution model
+- The headless surface is `cursor-agent -p --force --output-format stream-json`.
+- Fan-out is **process-per-leaf** (blueprint §4b, §7.7). Never delegate
+  parallelism to Cursor's native subagents from CLI code — those are
+  IDE-only.
+- All process spawning lives behind the `AgentRunner` interface; ship a
+  deterministic fake so the pipeline is unit-testable offline.
+
+## Hooks
+- `.cursor/hooks.json` declares **command hooks** only. Deterministic
+  scripts preferred; document any embedded LLM call.
+
+## Tests
+- Every workspace package owns at least one passing test.
+- `pnpm install --frozen-lockfile=false`, `pnpm -r typecheck`,
+  `pnpm -r test`, `pnpm -r build` must all exit 0.

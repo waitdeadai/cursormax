@@ -1,0 +1,19 @@
+{
+  "name": "cursormax",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run --passWithNoTests",
+    "test:packages": "pnpm -r --no-bail test",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "typescript": "5.6.3",
+    "vitest": "2.1.9"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
